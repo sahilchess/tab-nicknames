@@ -1,0 +1,70 @@
+{
+  "name": "tab-nicknames",
+  "displayName": "Tab Nicknames",
+  "description": "Give editor tabs nicknames without renaming the file.",
+  "version": "0.1.0",
+  "publisher": "sahilchess",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sahilchess/tab-nicknames.git"
+  },
+  "keywords": [
+    "tabs",
+    "rename",
+    "nickname",
+    "label",
+    "editor"
+  ],
+  "engines": {
+    "vscode": "^1.88.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui",
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "tabNicknames.set",
+        "title": "Nickname Tab...",
+        "category": "Tab Nicknames"
+      },
+      {
+        "command": "tabNicknames.remove",
+        "title": "Remove Tab Nickname",
+        "category": "Tab Nicknames"
+      },
+      {
+        "command": "tabNicknames.list",
+        "title": "Show All Nicknames",
+        "category": "Tab Nicknames"
+      }
+    ],
+    "menus": {
+      "editor/title/context": [
+        {
+          "command": "tabNicknames.set",
+          "group": "1_nickname@1",
+          "when": "resourceScheme != untitled"
+        },
+        {
+          "command": "tabNicknames.remove",
+          "group": "1_nickname@2",
+          "when": "resourcePath in tabNicknames.paths"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node test/run.js",
+    "package": "npx --yes @vscode/vsce package"
+  }
+}
